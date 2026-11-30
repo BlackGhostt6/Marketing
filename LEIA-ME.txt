@@ -1,0 +1,34 @@
+ERA UMA VEZ — SITE EDITÁVEL
+
+COMO ABRIR
+1. Extraia o arquivo ZIP.
+2. Abra a pasta era-uma-vez.
+3. Dê dois cliques em index.html para abrir no navegador.
+   Para editar, use o Visual Studio Code ou outro editor de texto.
+
+ONDE EDITAR
+- produtos.js: nomes, preços, coleções, tamanhos, fotos, descrições e selos dos produtos.
+- style.css: cores, fontes, tamanhos, espaçamentos e aparência.
+- index.html: textos das seções, menus e estrutura da página.
+- script.js: funcionamento da sacola, busca e configurações de contato.
+
+COMO TROCAR A FOTO DE UM PRODUTO
+1. Coloque sua foto dentro da pasta assets.
+2. Abra produtos.js.
+3. No produto desejado, altere imagem para o caminho da foto.
+   Exemplo: imagem: "assets/vestido-aurora.jpg"
+4. Salve e atualize a página no navegador.
+
+WHATSAPP E E-MAIL
+No começo do arquivo script.js, altere:
+- whatsappLoja: código do país + DDD + número, somente números.
+- emailLoja: e-mail de atendimento.
+
+IMPORTANTE
+- Os produtos e preços são exemplos baseados no conteúdo visível da página de referência.
+- As fotos dos produtos estão como imagens provisórias. Substitua pelos arquivos reais da loja.
+- O banner e algumas imagens de coleção usam imagens externas; precisam de internet para carregar.
+- A sacola funciona no navegador e salva os itens no armazenamento local.
+- O botão de finalizar monta o pedido e abre o WhatsApp. Configure o número correto antes de publicar.
+- O formulário de newsletter é apenas visual/demonstrativo; precisa de um serviço de e-mail para cadastrar contatos.
+- Este projeto é uma reconstrução independente em HTML, CSS e JavaScript, não uma exportação do código interno do SITE123.

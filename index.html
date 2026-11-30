@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Era Uma Vez Boutique de Contos — roupas delicadas para vestir o dia, sonhar a noite e dançar o baile.">
+  <title>Era Uma Vez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <header class="header">
+    <button class="menu-button" id="menuButton" aria-label="Abrir menu">☰</button>
+    <a class="logo" href="#inicio"><span>Era Uma Vez</span></a>
+    <nav class="nav" id="mainNav">
+      <a href="#inicio">Início</a>
+      <a href="#colecoes">Coleções</a>
+      <a href="#produtos">Loja</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchButton" aria-label="Buscar">⌕</button>
+      <button class="cart-button" id="cartButton">Sacola <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <h1>Toda história começa com </br> <em>Era uma vez...</em></h1>
+        <p>Uma boutique de peças delicadas para vestir seu sonho de princesa. Tons suaves, rendas e
+          caimentos especiais, escolhidos uma a uma.</p>
+        <div class="hero-buttons"><a class="button button-dark" href="#produtos">Ver a coleção</a><a class="text-link"
+            href="#colecoes">Conhecer os mundos <span>→</span></a></div>
+        <div class="hero-notes"><span>✧ Envio para todo o Brasil</span><span>✧ Embalagem de presente</span></div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-image-label"><small>COLEÇÃO EM DESTAQUE</small><strong>Baile dos Contos</strong><a
+            href="#produtos">Descobrir peças ↗</a></div>
+      </div>
+    </section>
+
+    <section class="collections section" id="colecoes">
+      <div class="section-heading">
+        <p class="eyebrow">NOSSAS COLEÇÕES</p>
+        <h2>Algumas histórias merecem ser vividas outra vez</h2>
+        <p>Três mundos, um só encanto. Escolha por onde começar a sua história.</p>
+      </div>
+      <div class="collection-grid">
+        <a class="collection-card collection-day" href="#produtos" data-collection-link="Encantos da noite"><span>01 /
+            DESCANSO</span>
+          <h3>Encantos da noite</h3>
+          <p>Pijamas, camisolas e robes para noites tranquilas.</p><b>Explorar coleção ↗</b>
+        </a>
+        <a class="collection-card collection-night" href="#produtos" data-collection-link="Conto de Fadas"><span>02 /
+            FESTA</span>
+          <h3>Conto de Fadas</h3>
+          <p>Vestidos especiais para momentos inesquecíveis.</p><b>Explorar coleção ↗</b>
+        </a>
+        <a class="collection-card collection-party" href="#produtos" data-collection-link="Felizes para sempre"><span>03 /
+            JÓIAS</span>
+          <h3>Felizes para sempre</h3>
+          <p>Jóias delicadas para acompanhar seus momentos.</p><b>Explorar coleção ↗</b>
+        </a>
+      </div>
+    </section>
+
+    <section class="products-section section" id="produtos">
+      <div class="section-heading product-heading">
+        <div>
+          <p class="eyebrow">NOVIDADES</p>
+          <h2>Recém-chegadas à boutique</h2>
+          <p>Peças escolhidas para fazer parte da sua história.</p>
+        </div><a class="text-link" href="#produtos" id="showAll">Ver todas as peças →</a>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="Todas">Todas</button><button class="filter"
+          data-filter="Encantos do Dia">Encantos do Dia</button><button class="filter" data-filter="Conto de Fadas">Conto
+          de Fadas</button><button class="filter" data-filter="Felizes para sempre">Felizes para sempre</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="story section" id="historia">
+      <div class="story-image"></div>
+      <div class="story-copy">
+        <p class="eyebrow">NOSSA HISTÓRIA</p>
+        <h2>Uma boutique feita de <em>finais felizes.</em></h2>
+        <p>A Era Uma Vez nasceu da vontade de vestir o encanto do dia a dia: peças que fazem a gente se sentir dentro de
+          uma história, sem perder o conforto e a praticidade.</p>
+        <p>Cada coleção é escolhida com carinho e preparada como presente — porque toda cliente merece abrir uma
+          caixinha especial.</p>
+        <div class="story-perks">
+          <div><b>♡ Embalagem de presente</b><span>Papel delicado, lacinho e carinho em cada pedido.</span></div>
+          <div><b>✧ Envio para todo o Brasil</b><span>Postagem em até 3 dias úteis.</span></div>
+          <div><b>☏ Atendimento próximo</b><span>Ajuda para escolher tamanho e caimento.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <p class="eyebrow">CARTAS DA BOUTIQUE</p>
+        <h2>Receba as novidades primeiro</h2>
+        <p>Lançamentos, novas coleções e convites especiais. Uma carta por mês, sem pressa.</p>
+      </div>
+      <form id="newsletterForm"><input type="email" placeholder="Seu melhor e-mail" required><button
+          class="button button-dark" type="submit">Quero receber ↗</button></form>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <div class="footer-brand"><a class="logo" href="#inicio"><span>Era Uma Vez</span><small>boutique de
+          contos</small></a>
+      <p>Roupas delicadas para vestir o dia, sonhar a noite e dançar o baile.</p>
+    </div>
+    <div>
+      <h4>COMPRAR</h4><a href="#produtos">Todas as peças</a><a href="#colecoes">Nossas coleções</a><a
+        href="#produtos">Novidades</a>
+    </div>
+    <div>
+      <h4>AJUDA</h4><a href="#contato">Entregas e prazos</a><a href="#contato">Trocas e devoluções</a><a
+        href="#contato">Formas de pagamento</a>
+    </div>
+    <div>
+      <h4>FALE COM A BOUTIQUE</h4><a id="emailLink"
+        href="mailto:contato@eraumavez.com.br">contato@eraumavez.com.br</a><a id="whatsLink" href="#">WhatsApp da
+        loja</a>
+      <p>Segunda a sexta, 9h às 18h</p>
+    </div>
+    <div class="copyright">© 2026 Era Uma Vez Boutique. Todos os direitos reservados.</div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-heading">
+      <h3>Sua sacola</h3><button id="closeCart" aria-label="Fechar">×</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <p class="empty-cart">Sua sacola ainda está vazia.</p>
+    </div>
+    <div class="cart-bottom">
+      <div class="cart-total"><span>Subtotal</span><strong id="cartTotal">R$ 0,00</strong></div><button
+        class="button button-dark checkout-button" id="checkoutButton">Finalizar pelo WhatsApp</button><small>Frete
+        calculado no atendimento.</small>
+    </div>
+  </aside>
+  <dialog id="productDialog" class="product-dialog"><button class="dialog-close" id="closeProduct"
+      aria-label="Fechar">×</button>
+    <div id="productDetails"></div>
+  </dialog>
+  <div class="search-bar" id="searchBar"><input id="searchInput" type="search"
+      placeholder="Buscar vestidos, pijamas, rendas..."><button id="doSearch">Buscar</button></div>
+  <script src="produtos.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
