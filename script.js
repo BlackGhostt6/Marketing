@@ -155,7 +155,10 @@ function restaurarScrollAposModal() {
   document.body.style.top = "";
   document.body.style.width = "";
   document.body.style.paddingRight = "";
+  const comportamentoScroll = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = "auto";
   window.scrollTo(0, posicaoAntesDoModal);
+  document.documentElement.style.scrollBehavior = comportamentoScroll;
   modalScrollBloqueado = false;
 }
 
