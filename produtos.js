@@ -11,7 +11,7 @@ const produtos = [
     nome: "Mariposa",
     colecao: "Conto de Fadas",
     preco: 369.90,
-    tamanhos: ["P", "M", "G"],
+    tamanhos: ["PP", "P", "M", "G", "GG"],
     imagem: "assets/margot.jpg",
     descricao: "Inspirado no encanto das asas e na delicadeza dos contos, este vestido traz um ar sonhador para ocasiões especiais.",
     selo: "Romântico"
@@ -71,7 +71,7 @@ const produtos = [
     nome: "Conjunto A princesa",
     colecao: "Encantos da Noite",
     preco: 219.90,
-    tamanhos: ["Tamanho único"],
+    tamanhos: ["PP", "P", "M", "G", "GG"],
     imagens: ["assets/pijama-barbie-princesa.png",],
     descricao: "Para transformar a hora de descansar em um pequeno ritual de realeza, com charme de conto de fadas.",
     selo: "Noite de princesa"
@@ -81,7 +81,7 @@ const produtos = [
     nome: "O segredo das fadas",
     colecao: "Conto de Fadas",
     preco: 399.90,
-    tamanhos: ["Tamanho único"],
+    tamanhos: ["PP", "P", "M", "G", "GG"],
     imagem: "assets/margot2.png",
     descricao: "Delicado e cheio de fantasia, inspirado no mundo das fadas para ocasiões em que você quer se sentir encantada.",
     selo: "Fada moderna"
@@ -91,7 +91,7 @@ const produtos = [
     nome: "Você quer brincar na neve?",
     colecao: "Conto de Fadas",
     preco: 429.90,
-    tamanhos: ["Tamanho único"],
+    tamanhos: ["PP", "P", "M", "G", "GG"],
     imagem: "assets/frozen.png",
     descricao: "Com clima de inverno e encanto, este vestido faz qualquer ocasião parecer saída de um conto gelado.",
     selo: "Inverno encantado"
@@ -101,7 +101,7 @@ const produtos = [
     nome: "Baile Real",
     colecao: "Conto de Fadas",
     preco: 469.90,
-    tamanhos: ["Tamanho único"],
+    tamanhos: ["PP", "P", "M", "G", "GG"],
     imagem: "assets/bela.png",
     descricao: "Inspirado na magia de um grande baile, para momentos em que um toque de romantismo faz toda a diferença.",
     selo: "Baile especial"
@@ -111,7 +111,7 @@ const produtos = [
     nome: "Jaguadarte",
     colecao: "Conto de Fadas",
     preco: 489.90,
-    tamanhos: ["Tamanho único"],
+    tamanhos: ["PP", "P", "M", "G", "GG"],
     imagens: ["assets/alice.png"],
     descricao: "Para quem gosta de fantasia com personalidade: um vestido inspirado no universo excêntrico e misterioso de Wonderland.",
     selo: "Peça de destaque"
@@ -121,7 +121,7 @@ const produtos = [
     nome: "Conjunto A Plebeia",
     colecao: "Encantos da Noite",
     preco: 199.90,
-    tamanhos: ["Tamanho único"],
+    tamanhos: ["PP", "P", "M", "G", "GG"],
     imagens: ["assets/pijama-barbie-plebeia.png",],
     descricao: "Um convite a desacelerar com um toque de romance e simplicidade, para noites tranquilas que também merecem encanto.",
     selo: "Romance leve"
@@ -132,7 +132,7 @@ const produtos = [
     nome: "Lobo",
     colecao: "Encantos da Noite",
     preco: 229.90,
-    tamanhos: ["Tamanho único"],
+    tamanhos: ["PP", "P", "M", "G", "GG"],
     imagens: ["assets/wolf.png",],
     descricao: "Inspirado na atitude confiante e no estilo ousado de Clawdeen Wolf, para deixar a hora de relaxar mais divertida.",
     selo: "Atitude Clawdeen"
@@ -142,7 +142,7 @@ const produtos = [
     nome: "Brilho do Crepúsculo",
     colecao: "Encantos da Noite",
     preco: 249.90,
-    tamanhos: ["Tamanho único"],
+    tamanhos: ["PP", "P", "M", "G", "GG"],
     imagens: ["assets/twilight.png",],
     descricao: "Inspirado na curiosidade, na magia e no brilho de Twilight Sparkle, para noites cheias de imaginação.",
     selo: "Magia Twilight"
