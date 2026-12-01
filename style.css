@@ -1452,6 +1452,7 @@ footer > div > a:hover {
     .header {
         height: 72px;
         padding: 0 5%;
+        justify-content: flex-start;
     }
 
     .header.scrolled {
@@ -1468,13 +1469,17 @@ footer > div > a:hover {
 
     .header-logo-icon {
         display: block !important;
-        width: auto;
-        height: 32px;
+        width: 58px;
+        height: 58px;
+        object-fit: cover;
     }
 
     .header-logo {
-        min-width: 0;
-        gap: 4px;
+        width: 58px;
+        height: 58px;
+        flex: 0 0 58px;
+        margin-left: 12px;
+        overflow: hidden;
     }
 
     .header-logo h1 {
@@ -1529,6 +1534,7 @@ footer > div > a:hover {
     .header-actions {
         gap: 5px;
         flex-shrink: 0;
+        margin-left: auto;
     }
 
     .cart-button {
