@@ -102,7 +102,7 @@ const produtos = [
     colecao: "Conto de Fadas",
     preco: 469.90,
     tamanhos: ["Tamanho único"],
-    imagens: ["assets/bela.png"],
+    imagem: "assets/bela.png",
     descricao: "Inspirado na magia de um grande baile, para momentos em que um toque de romantismo faz toda a diferença.",
     selo: "Baile especial"
   },
