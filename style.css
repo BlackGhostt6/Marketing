@@ -21,7 +21,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 124px;
     overflow-x: hidden;
 }
 
@@ -52,13 +52,27 @@ button {
 ========================= */
 
 .topbar {
-    min-height: 32px;
+    min-height: 36px;
     background: #75454d;
     color: white;
     text-align: center;
-    font-size: 9px;
-    letter-spacing: .14em;
-    padding: 10px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    padding: 8px 12px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 21;
+}
+
+.topbar a {
+    color: inherit;
+}
+
+.topbar a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .topbar span {
@@ -81,7 +95,7 @@ button {
     backdrop-filter: blur(25px) saturate(160%);
     -webkit-backdrop-filter: blur(25px) saturate(160%);
     position: sticky;
-    top: 0;
+    top: 36px;
     z-index: 20;
     transition:
         height .6s cubic-bezier(.22, 1, .36, 1),
@@ -302,6 +316,17 @@ header h1{
     color: #7f7070;
     line-height: 2;
     font-size: 13px;
+}
+
+.hero-copy > .hero-offer {
+    margin: 8px 0 0;
+    padding: 10px 14px;
+    border-left: 2px solid var(--rose);
+    background: #fff3f4;
+    color: #745a60;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
 }
 
 .hero-buttons {
@@ -1446,7 +1471,7 @@ footer > div > a:hover {
 @media (max-width: 620px) {
     .topbar {
         font-size: 8px;
-        letter-spacing: .08em;
+        letter-spacing: .03em;
     }
 
     .header {
