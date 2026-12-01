@@ -12,12 +12,13 @@ ONDE EDITAR
 - index.html: textos das seções, menus e estrutura da página.
 - script.js: funcionamento da sacola, busca e configurações de contato.
 
-COMO TROCAR A FOTO DE UM PRODUTO
-1. Coloque sua foto dentro da pasta assets.
+COMO ADICIONAR FOTOS A UM PRODUTO
+1. Coloque as fotos dentro da pasta assets.
 2. Abra produtos.js.
-3. No produto desejado, altere imagem para o caminho da foto.
-   Exemplo: imagem: "assets/vestido-aurora.jpg"
-4. Salve e atualize a página no navegador.
+3. No produto desejado, informe os caminhos em imagens:
+   imagens: ["assets/vestido-frente.jpg", "assets/vestido-costas.jpg"]
+4. Ao abrir o produto na loja, clique nas miniaturas para ver cada foto.
+5. Salve e atualize a página no navegador.
 
 WHATSAPP E E-MAIL
 No começo do arquivo script.js, altere:

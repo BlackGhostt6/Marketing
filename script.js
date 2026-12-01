@@ -5,8 +5,14 @@ const emailLoja = "contato@eraumavez.com.br";
 let filtroAtual = "Todas";
 let buscaAtual = "";
 let sacola = JSON.parse(localStorage.getItem("eraUmaVezSacola") || "[]");
+const ordemColecoes = ["Encantos da Noite", "Conto de Fadas", "Felizes para sempre"];
 const moeda = valor => valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const productGrid = document.getElementById("productGrid");
+
+function imagensDoProduto(produto) {
+  const imagens = Array.isArray(produto.imagens) ? produto.imagens.filter(Boolean) : [];
+  return imagens.length ? imagens : [produto.imagem];
+}
 
 function salvarSacola() {
   localStorage.setItem("eraUmaVezSacola", JSON.stringify(sacola));
@@ -18,12 +24,21 @@ function mostrarProdutos() {
     const combinaColecao = filtroAtual === "Todas" || produto.colecao === filtroAtual;
     const texto = `${produto.nome} ${produto.colecao} ${produto.descricao}`.toLowerCase();
     return combinaColecao && texto.includes(buscaAtual.toLowerCase());
+  }).sort((a, b) => {
+    const ordemA = ordemColecoes.indexOf(a.colecao);
+    const ordemB = ordemColecoes.indexOf(b.colecao);
+    if (ordemA !== ordemB) {
+      if (ordemA === -1) return 1;
+      if (ordemB === -1) return -1;
+      return ordemA - ordemB;
+    }
+    return a.id - b.id;
   });
 
   productGrid.innerHTML = lista.map(produto => `
     <article class="product-card">
       <button class="product-image" onclick="abrirProduto(${produto.id})" aria-label="Ver ${produto.nome}">
-        <img src="${produto.imagem}" alt="${produto.nome}" onerror="this.src='assets/placeholder.svg'">
+        <img src="${imagensDoProduto(produto)[0]}" alt="${produto.nome}" onerror="this.src='assets/placeholder.svg'">
         ${produto.selo ? `<span class="product-tag">${produto.selo}</span>` : ""}
       </button>
       <p class="product-category">${produto.colecao}</p>
@@ -63,7 +78,7 @@ function atualizarSacola() {
     cartItems.innerHTML = sacola.map(item => {
       const produto = produtos.find(p => p.id === item.id);
       if (!produto) return "";
-      return `<div class="cart-item"><img src="${produto.imagem}" alt=""><div class="cart-item-info"><strong>${produto.nome}</strong><small>Tamanho: ${item.tamanho} · ${item.quantidade} un.</small><b>${moeda(produto.preco * item.quantidade)}</b><button onclick="removerSacola(${item.id}, '${item.tamanho}')">Remover</button></div></div>`;
+      return `<div class="cart-item"><img src="${imagensDoProduto(produto)[0]}" alt=""><div class="cart-item-info"><strong>${produto.nome}</strong><small>Tamanho: ${item.tamanho} · ${item.quantidade} un.</small><b>${moeda(produto.preco * item.quantidade)}</b><button onclick="removerSacola(${item.id}, '${item.tamanho}')">Remover</button></div></div>`;
     }).join("");
   }
   const total = sacola.reduce((soma, item) => soma + (produtos.find(p => p.id === item.id)?.preco || 0) * item.quantidade, 0);
@@ -87,12 +102,33 @@ function fecharSacola() {
 function abrirProduto(id) {
   const produto = produtos.find(item => item.id === id);
   if (!produto) return;
+  const imagens = imagensDoProduto(produto);
   document.getElementById("productDetails").innerHTML = `
-    <img src="${produto.imagem}" alt="${produto.nome}" onerror="this.src='assets/placeholder.svg'">
+    <div class="dialog-gallery">
+      <img class="dialog-main-image" src="${imagens[0]}" alt="${produto.nome} - foto 1" onerror="this.src='assets/placeholder.svg'">
+      ${imagens.length > 1 ? `<div class="dialog-thumbnails" role="group" aria-label="Fotos de ${produto.nome}">${imagens.map((imagem, index) => `<button type="button" class="dialog-thumbnail${index === 0 ? " active" : ""}" data-gallery-index="${index}" aria-label="Ver foto ${index + 1}" aria-pressed="${index === 0}"><img src="${imagem}" alt=""></button>`).join("")}</div>` : ""}
+    </div>
     <div class="dialog-info"><p class="product-category">${produto.colecao}</p><h2>${produto.nome}</h2><strong class="dialog-price">${moeda(produto.preco)}</strong><p>${produto.descricao}</p><label for="sizeSelect">Escolha o tamanho</label><select id="sizeSelect">${produto.tamanhos.map(t => `<option value="${t}">${t}</option>`).join("")}</select><button type="button" class="button button-dark" onclick="adicionarSacola(${produto.id}, document.getElementById('sizeSelect').value); document.getElementById('productDialog').close()">Adicionar à sacola</button></div>`;
 
   abrirModalComScrollPreservado(document.getElementById("productDialog"));
 }
+
+document.getElementById("productDetails").addEventListener("click", event => {
+  if (!(event.target instanceof Element)) return;
+  const thumbnail = event.target.closest(".dialog-thumbnail");
+  if (!thumbnail) return;
+
+  const gallery = thumbnail.closest(".dialog-gallery");
+  const mainImage = gallery.querySelector(".dialog-main-image");
+  const index = Number(thumbnail.dataset.galleryIndex);
+  mainImage.src = thumbnail.querySelector("img").src;
+  mainImage.alt = `${document.querySelector("#productDetails h2").textContent} - foto ${index + 1}`;
+  gallery.querySelectorAll(".dialog-thumbnail").forEach(button => {
+    const selected = button === thumbnail;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+});
 
 let posicaoAntesDoModal = 0;
 let modalScrollBloqueado = false;

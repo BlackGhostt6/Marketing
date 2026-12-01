@@ -94,6 +94,27 @@ button {
     box-shadow: 0 8px 35px rgba(67, 45, 50, .055);
 }
 
+.header-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.header-logo img {
+    display: block;
+    object-fit: contain;
+}
+
+.header-logo-full {
+    width: 76px;
+    height: 76px;
+}
+
+.header-logo-icon {
+    display: none !important;
+}
+
 .scroll-progress {
     position: fixed;
     top: 0;
@@ -261,6 +282,12 @@ button {
     letter-spacing: -2px;
     max-width: 580px;
     margin: 0 0 25px;
+}
+
+header h1{
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
 }
 
 .hero h1 em,
@@ -630,6 +657,7 @@ button {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top;
     transition: transform 1.1s cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -751,7 +779,7 @@ button {
 .story-image {
     min-height: 610px;
     background:
-        url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=85')
+        url('assets/final.png')
         center / cover;
     overflow: hidden;
     position: relative;
@@ -1104,11 +1132,46 @@ footer > div > a:hover {
     grid-template-columns: 1fr 1fr;
 }
 
-.product-dialog #productDetails > img {
+.dialog-gallery {
+    min-width: 0;
+    background: var(--blush);
+}
+
+.dialog-main-image {
     width: 100%;
     height: 500px;
     object-fit: cover;
     background: var(--blush);
+}
+
+.dialog-thumbnails {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.dialog-thumbnail {
+    width: 64px;
+    height: 76px;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    opacity: .65;
+    cursor: pointer;
+}
+
+.dialog-thumbnail.active {
+    border-color: var(--rose-dark);
+    opacity: 1;
+}
+
+.dialog-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .dialog-info {
@@ -1398,6 +1461,16 @@ footer > div > a:hover {
         min-width: 0;
     }
 
+    .header-logo-full {
+        display: none !important;
+    }
+
+    .header-logo-icon {
+        display: block !important;
+        width: auto;
+        height: 42px;
+    }
+
     .logo span {
         font-size: 21px;
     }
@@ -1618,7 +1691,7 @@ footer > div > a:hover {
         grid-template-columns: 1fr;
     }
 
-    .product-dialog #productDetails > img {
+    .dialog-main-image {
         height: 300px;
     }
 

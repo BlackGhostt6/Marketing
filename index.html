@@ -7,6 +7,7 @@
   <meta name="description"
     content="Era Uma Vez Boutique de Contos — roupas delicadas para vestir o dia, sonhar a noite e dançar o baile.">
   <title>Era Uma Vez</title>
+  <link rel="icon" type="image/png" href="assets/logotipo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -19,7 +20,11 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="header">
     <button class="menu-button" id="menuButton" aria-label="Abrir menu">☰</button>
-    <a class="logo" href="#inicio"><span>Era Uma Vez</span></a>
+    <a class="header-logo" href="#inicio" aria-label="Era Uma Vez — início">
+      <img class="header-logo-full" src="assets/logotipo.png" alt="Era Uma Vez">
+      <h1>Era Uma Vez</h1>
+      <img class="header-logo-icon" src="assets/logotipo.png" alt="">
+    </a>
     <nav class="nav" id="mainNav">
       <a href="#inicio">Início</a>
       <a href="#colecoes">Coleções</a>
@@ -44,7 +49,7 @@
         <div class="hero-notes"><span>✧ Envio para todo o Brasil</span><span>✧ Embalagem de presente</span></div>
       </div>
       <div class="hero-image">
-        <div class="hero-image-label"><small>COLEÇÃO EM DESTAQUE</small><strong>Baile dos Contos</strong><a
+        <div class="hero-image-label"><small>COLEÇÃO EM DESTAQUE</small><strong>Contos de Fadas</strong><a
             href="#produtos">Descobrir peças ↗</a></div>
       </div>
     </section>
@@ -84,7 +89,7 @@
       </div>
       <div class="filters" id="filters">
         <button class="filter active" data-filter="Todas">Todas</button><button class="filter"
-          data-filter="Encantos do Dia">Encantos do Dia</button><button class="filter" data-filter="Conto de Fadas">Conto
+          data-filter="Encantos da Noite">Encantos da noite</button><button class="filter" data-filter="Conto de Fadas">Conto
           de Fadas</button><button class="filter" data-filter="Felizes para sempre">Felizes para sempre</button>
       </div>
       <div class="product-grid" id="productGrid"></div>
