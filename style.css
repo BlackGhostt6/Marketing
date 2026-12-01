@@ -22,6 +22,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
+    overflow-x: hidden;
 }
 
 body {
@@ -1468,7 +1469,18 @@ footer > div > a:hover {
     .header-logo-icon {
         display: block !important;
         width: auto;
-        height: 42px;
+        height: 32px;
+    }
+
+    .header-logo {
+        min-width: 0;
+        gap: 4px;
+    }
+
+    .header-logo h1 {
+        margin: 0;
+        font-size: clamp(16px, 4.8vw, 20px);
+        white-space: nowrap;
     }
 
     .logo span {
@@ -1482,6 +1494,7 @@ footer > div > a:hover {
     .menu-button {
         display: block;
         font-size: 23px;
+        padding: 0;
     }
 
     .nav {
@@ -1516,12 +1529,13 @@ footer > div > a:hover {
     }
 
     .header-actions {
-        gap: 8px;
+        gap: 5px;
+        flex-shrink: 0;
     }
 
     .cart-button {
         font-size: 8px;
-        padding: 8px;
+        padding: 6px;
     }
 
     .icon-button {
