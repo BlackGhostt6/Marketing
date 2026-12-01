@@ -1478,9 +1478,7 @@ footer > div > a:hover {
     }
 
     .header-logo h1 {
-        margin: 0;
-        font-size: clamp(16px, 4.8vw, 20px);
-        white-space: nowrap;
+        display: none;
     }
 
     .logo span {
