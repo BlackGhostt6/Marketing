@@ -1,5 +1,5 @@
 // CONFIGURAÇÕES DA LOJA: altere estes dados para personalizar o atendimento.
-const whatsappLoja = "5511999998888"; // DDI + DDD + número, somente números
+const whatsappLoja = "5531998118702"; // DDI + DDD + número, somente números
 const emailLoja = "contato@eraumavez.com.br";
 
 let filtroAtual = "Todas";
